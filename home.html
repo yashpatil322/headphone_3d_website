@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sony WH-1000XM6 — Flagship wireless noise cancelling headphones. Precision-engineered for silence, designed for immersive sound. Experience the next generation of audio.">
+    <title>Sony WH‑1000XM6 | Silence, Perfected</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════════════════
+           RESET & ROOT
+           ═══════════════════════════════════════════════════════════ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #0A0A0C;
+            --bg-tertiary: #111114;
+            --text-heading: rgba(255, 255, 255, 0.92);
+            --text-body: rgba(255, 255, 255, 0.55);
+            --text-muted: rgba(255, 255, 255, 0.35);
+            --accent-blue: #0050FF;
+            --accent-cyan: #00D6FF;
+            --accent-gradient: linear-gradient(135deg, #0050FF, #00D6FF);
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --nav-height: 52px;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html {
+            scroll-behavior: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-primary);
+            color: var(--text-body);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        ::selection {
+            background: rgba(0, 80, 255, 0.3);
+            color: #fff;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           NAVBAR — Apple-Style Glassmorphism
+           ═══════════════════════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 clamp(20px, 4vw, 48px);
+            background: rgba(13, 13, 15, 0);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0);
+            transition: all 0.6s var(--ease-out-expo);
+        }
+
+        .navbar.scrolled {
+            background: rgba(13, 13, 15, 0.82);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-brand {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-brand:hover {
+            opacity: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a {
+            font-size: 12.5px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gradient);
+            transition: width 0.4s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            position: relative;
+            padding: 7px 18px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-radius: 980px;
+            cursor: pointer;
+            letter-spacing: 0.01em;
+            overflow: hidden;
+            transition: all 0.4s var(--ease-out-expo);
+            z-index: 1;
+        }
+
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 980px;
+            padding: 1px;
+            background: var(--accent-gradient);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .nav-cta::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 980px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .nav-cta:hover::after {
+            opacity: 1;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 24px rgba(0, 80, 255, 0.25), 0 0 48px rgba(0, 214, 255, 0.1);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           MOBILE NAV TOGGLE
+           ═══════════════════════════════════════════════════════════ */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            width: 20px;
+            height: 1.5px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 2px;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           SCROLL CONTAINER & CANVAS
+           ═══════════════════════════════════════════════════════════ */
+        .scroll-container {
+            position: relative;
+            height: 600vh;
+        }
+
+        .canvas-wrapper {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #sequence-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: var(--bg-primary);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           CONTENT OVERLAYS — Scroll-Synced Sections
+           ═══════════════════════════════════════════════════════════ */
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 600vh;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .story-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.01s, transform 0.01s;
+            will-change: opacity, transform;
+        }
+
+        .story-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-section .content-inner {
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 clamp(24px, 5vw, 80px);
+        }
+
+        /* ─── Section: HERO ─── */
+        .section-hero {
+            text-align: center;
+        }
+
+        .section-hero .content-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-eyebrow {
+            font-size: clamp(11px, 1.2vw, 13px);
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            opacity: 0;
+            transform: translateY(12px);
+            animation: heroFadeUp 1s 0.3s var(--ease-out-expo) forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(42px, 7vw, 88px);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+            color: var(--text-heading);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeUp 1.2s 0.5s var(--ease-out-expo) forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(20px, 3vw, 36px);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(0, 214, 255, 0.7));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: heroFadeUp 1.2s 0.7s var(--ease-out-expo) forwards;
+        }
+
+        .hero-desc {
+            font-size: clamp(14px, 1.4vw, 17px);
+            font-weight: 400;
+            color: var(--text-body);
+            max-width: 520px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: heroFadeUp 1.2s 0.9s var(--ease-out-expo) forwards;
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 20;
+            opacity: 0;
+            animation: heroFadeUp 1.2s 1.5s var(--ease-out-expo) forwards;
+            transition: opacity 0.6s ease;
+        }
+
+        .scroll-indicator.hidden {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        .scroll-indicator span {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scaleY(0.6);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        @keyframes heroFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── Section: Engineering ─── */
+        .section-engineering .content-inner {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .section-engineering .text-block {
+            max-width: 440px;
+        }
+
+        /* ─── Section: Noise Cancelling ─── */
+        .section-noise .content-inner {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .section-noise .text-block {
+            max-width: 440px;
+            text-align: right;
+        }
+
+        .section-noise .feature-list {
+            align-items: flex-end;
+        }
+
+        /* ─── Section: Sound ─── */
+        .section-sound .content-inner {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .section-sound .text-block {
+            max-width: 460px;
+        }
+
+        /* ─── Section: CTA ─── */
+        .section-cta {
+            text-align: center;
+        }
+
+        .section-cta .content-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* ─── Shared Typography ─── */
+        .section-label {
+            font-size: clamp(10px, 1vw, 12px);
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: transparent;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4.5vw, 56px);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+            color: var(--text-heading);
+            margin-bottom: 20px;
+        }
+
+        .section-title .gradient-word {
+            background: linear-gradient(135deg, #fff 30%, #00D6FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-body {
+            font-size: clamp(15px, 1.3vw, 17px);
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--text-body);
+            margin-bottom: 12px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: clamp(13px, 1.2vw, 15px);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.5;
+        }
+
+        .feature-dot {
+            width: 6px;
+            height: 6px;
+            min-width: 6px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            margin-top: 7px;
+        }
+
+        /* ─── CTA Buttons ─── */
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .btn-primary {
+            position: relative;
+            padding: 14px 36px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: var(--font-primary);
+            color: #fff;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 980px;
+            cursor: pointer;
+            letter-spacing: -0.01em;
+            transition: all 0.4s var(--ease-out-expo);
+            pointer-events: auto;
+            box-shadow: 0 0 0 rgba(0, 80, 255, 0);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.04) translateY(-1px);
+            box-shadow: 0 8px 32px rgba(0, 80, 255, 0.35), 0 0 60px rgba(0, 214, 255, 0.15);
+        }
+
+        .btn-secondary {
+            font-size: 15px;
+            font-weight: 500;
+            font-family: var(--font-primary);
+            color: rgba(255, 255, 255, 0.6);
+            background: none;
+            border: none;
+            cursor: pointer;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+            position: relative;
+            pointer-events: auto;
+            transition: color 0.3s ease;
+        }
+
+        .btn-secondary::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: background 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-secondary:hover::after {
+            background: var(--accent-gradient);
+        }
+
+        .cta-micro {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           AMBIENT GLOWS
+           ═══════════════════════════════════════════════════════════ */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(120px);
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .glow-hero {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 80, 255, 0.06) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .glow-left {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 80, 255, 0.04) 0%, transparent 70%);
+            top: 40%;
+            left: -100px;
+        }
+
+        .glow-right {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 214, 255, 0.04) 0%, transparent 70%);
+            top: 40%;
+            right: -100px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           PROGRESS BAR
+           ═══════════════════════════════════════════════════════════ */
+        .progress-bar {
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent-gradient);
+            z-index: 999;
+            transition: width 0.05s linear;
+            box-shadow: 0 0 12px rgba(0, 80, 255, 0.5);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           LOADING SCREEN
+           ═══════════════════════════════════════════════════════════ */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            transition: opacity 0.8s var(--ease-out-expo), visibility 0.8s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-brand {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--text-heading);
+        }
+
+        .loader-bar-track {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+            transition: width 0.15s linear;
+        }
+
+        .loader-percent {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════════════════════ */
+        .footer {
+            position: relative;
+            z-index: 30;
+            padding: 80px clamp(24px, 5vw, 80px) 40px;
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 64px;
+        }
+
+        .footer-brand-col h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand-col p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col a {
+            font-size: 13px;
+            color: var(--text-body);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--text-heading);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           SPECS SECTION (below scrollytelling)
+           ═══════════════════════════════════════════════════════════ */
+        .specs-section {
+            position: relative;
+            z-index: 30;
+            padding: 120px clamp(24px, 5vw, 80px);
+            background: var(--bg-primary);
+        }
+
+        .specs-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .specs-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .specs-header .section-label {
+            margin-bottom: 16px;
+        }
+
+        .specs-header .section-title {
+            font-size: clamp(28px, 4vw, 48px);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .spec-card {
+            padding: 40px 32px;
+            background: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: background 0.4s ease;
+        }
+
+        .spec-card:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .spec-value {
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .spec-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-body);
+            line-height: 1.4;
+        }
+
+        .spec-sublabel {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(13, 13, 15, 0.95);
+                backdrop-filter: blur(40px);
+                -webkit-backdrop-filter: blur(40px);
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 15px;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .section-engineering .content-inner,
+            .section-noise .content-inner,
+            .section-sound .content-inner {
+                justify-content: center;
+            }
+
+            .section-noise .text-block {
+                text-align: left;
+            }
+
+            .section-noise .feature-list {
+                align-items: flex-start;
+            }
+
+            .section-engineering .text-block,
+            .section-noise .text-block,
+            .section-sound .text-block {
+                max-width: 100%;
+                background: rgba(13, 13, 15, 0.6);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                padding: 24px;
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.04);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 38px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LOADING SCREEN
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="loader" id="loader">
+        <div class="loader-brand">WH‑1000XM6</div>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loaderFill"></div>
+        </div>
+        <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         NAVBAR
+         ═══════════════════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">WH‑1000XM6</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#overview" onclick="closeNav()">Overview</a></li>
+            <li><a href="#technology" onclick="closeNav()">Technology</a></li>
+            <li><a href="#noise-cancelling" onclick="closeNav()">Noise Cancelling</a></li>
+            <li><a href="#specs" onclick="closeNav()">Specs</a></li>
+            <li><a href="#buy" onclick="closeNav()">Buy</a></li>
+        </ul>
+        <button class="nav-cta">Experience WH‑1000XM6</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PROGRESS BAR
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         AMBIENT GLOWS
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="ambient-glow glow-hero" id="glowHero"></div>
+    <div class="ambient-glow glow-left" id="glowLeft"></div>
+    <div class="ambient-glow glow-right" id="glowRight"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         MAIN SCROLL CONTAINER
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="scroll-container" id="scrollContainer">
+        <!-- Sticky Canvas -->
+        <div class="canvas-wrapper">
+            <canvas id="sequence-canvas"></canvas>
+        </div>
+
+        <!-- Overlay Content Sections -->
+        <div class="overlay-container">
+
+            <!-- HERO: 0–15% -->
+            <div class="story-section section-hero" id="sectionHero" data-start="0" data-end="0.14">
+                <div class="content-inner">
+                    <span class="hero-eyebrow">Introducing</span>
+                    <h1 class="hero-title">Sony WH‑1000XM6</h1>
+                    <p class="hero-subtitle">Silence, perfected.</p>
+                    <p class="hero-desc">Flagship wireless noise cancelling, re‑engineered for a world that never stops.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ENGINEERING: 15–40% -->
+            <div class="story-section section-engineering" id="sectionEngineering" data-start="0.17" data-end="0.37">
+                <div class="content-inner">
+                    <div class="text-block">
+                        <span class="section-label">Engineering</span>
+                        <h2 class="section-title">Precision‑engineered<br>for <span
+                                class="gradient-word">silence.</span></h2>
+                        <p class="section-body">Custom drivers, sealed acoustic chambers, and optimized airflow deliver
+                            studio‑grade clarity.</p>
+                        <p class="section-body">Every component is tuned for balance, power, and comfort — hour after
+                            hour.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOISE CANCELLING: 40–65% -->
+            <div class="story-section section-noise" id="sectionNoise" data-start="0.40" data-end="0.62">
+                <div class="content-inner">
+                    <div class="text-block">
+                        <span class="section-label">Noise Cancelling</span>
+                        <h2 class="section-title">Adaptive noise<br>cancelling, <span
+                                class="gradient-word">redefined.</span></h2>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <div class="feature-dot"></div>
+                                <span>Multi‑microphone array listens in every direction.</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-dot"></div>
+                                <span>Real‑time noise analysis adapts to your environment.</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-dot"></div>
+                                <span>Your music stays pure — planes, trains, and crowds fade away.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOUND: 65–85% -->
+            <div class="story-section section-sound" id="sectionSound" data-start="0.64" data-end="0.82">
+                <div class="content-inner">
+                    <div class="text-block">
+                        <span class="section-label">Sound Quality</span>
+                        <h2 class="section-title">Immersive,<br><span class="gradient-word">lifelike</span> sound.</h2>
+                        <p class="section-body">High‑performance drivers unlock detail, depth, and texture in every
+                            track.</p>
+                        <p class="section-body">AI‑enhanced upscaling restores clarity to compressed audio, so every
+                            note feels alive.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA: 85–100% -->
+            <div class="story-section section-cta" id="sectionCta" data-start="0.85" data-end="1.0">
+                <div class="content-inner">
+                    <span class="section-label">Experience</span>
+                    <h2 class="section-title" style="margin-bottom: 8px;">Hear everything.<br>Feel <span
+                            class="gradient-word">nothing else.</span></h2>
+                    <p class="section-body" style="text-align:center; max-width: 480px; margin: 0 auto 8px;">WH‑1000XM6.
+                        Designed for focus, crafted for comfort.</p>
+                    <div class="cta-group">
+                        <button class="btn-primary" id="ctaMain">Experience WH‑1000XM6</button>
+                        <button class="btn-secondary">See full specs</button>
+                    </div>
+                    <p class="cta-micro">Engineered for airports, offices, and everything in between.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SCROLL INDICATOR
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SPECS SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="specs-section" id="specs">
+        <div class="specs-inner">
+            <div class="specs-header">
+                <span class="section-label">Specifications</span>
+                <h2 class="section-title">Built to <span class="gradient-word">perform.</span></h2>
+            </div>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <div class="spec-value">40hrs</div>
+                    <div class="spec-label">Battery Life</div>
+                    <div class="spec-sublabel">With ANC enabled</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">30mm</div>
+                    <div class="spec-label">Custom Drivers</div>
+                    <div class="spec-sublabel">Carbon fiber composite</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">8 Mics</div>
+                    <div class="spec-label">Microphone Array</div>
+                    <div class="spec-sublabel">Dual-feed ANC system</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">LDAC</div>
+                    <div class="spec-label">Hi‑Res Wireless</div>
+                    <div class="spec-sublabel">990kbps transmission</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">V2</div>
+                    <div class="spec-label">Integrated Processor</div>
+                    <div class="spec-sublabel">QN2e chip technology</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">3min</div>
+                    <div class="spec-label">Quick Charge</div>
+                    <div class="spec-sublabel">3 hours of playback</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">250g</div>
+                    <div class="spec-label">Ultralight Design</div>
+                    <div class="spec-sublabel">All-day wearability</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-value">BT 5.3</div>
+                    <div class="spec-label">Bluetooth</div>
+                    <div class="spec-sublabel">Multipoint connection</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════════════════════════ -->
+    <footer class="footer" id="buy">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <h3>Sony WH‑1000XM6</h3>
+                <p>The world's most advanced wireless noise cancelling headphones. Designed in Tokyo, engineered for
+                    everywhere.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Overview</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Specifications</a></li>
+                    <li><a href="#">Compare Models</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">User Guide</a></li>
+                    <li><a href="#">Firmware Updates</a></li>
+                    <li><a href="#">Headphones Connect</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Purchase</h4>
+                <ul>
+                    <li><a href="#">Sony Store</a></li>
+                    <li><a href="#">Authorized Retailers</a></li>
+                    <li><a href="#">Trade‑In Program</a></li>
+                    <li><a href="#">Financing Options</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Sony Corporation. All rights reserved.</span>
+            <span>Privacy Policy · Terms · Accessibility</span>
+        </div>
+    </footer>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         JAVASCRIPT ENGINE
+         ═══════════════════════════════════════════════════════════ -->
+    <script>
+        (() => {
+            'use strict';
+
+            // ─── Configuration ───
+            const TOTAL_FRAMES = 240;
+            const FRAME_PATH = './Exploded View Headphone Sony/frame_';
+            const FRAME_EXT = '.png';
+
+            // ─── DOM References ───
+            const canvas = document.getElementById('sequence-canvas');
+            const ctx = canvas.getContext('2d');
+            const scrollContainer = document.getElementById('scrollContainer');
+            const navbar = document.getElementById('navbar');
+            const progressBar = document.getElementById('progressBar');
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const loader = document.getElementById('loader');
+            const loaderFill = document.getElementById('loaderFill');
+            const loaderPercent = document.getElementById('loaderPercent');
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            // ─── Ambient Glows ───
+            const glowHero = document.getElementById('glowHero');
+            const glowLeft = document.getElementById('glowLeft');
+            const glowRight = document.getElementById('glowRight');
+
+            // ─── Story Sections ───
+            const sections = document.querySelectorAll('.story-section');
+
+            // ─── Image Sequence ───
+            const images = [];
+            let loadedCount = 0;
+            let currentFrame = 0;
+            let targetFrame = 0;
+            let isLoaded = false;
+
+            // ─── Frame index helper ───
+            function frameIndex(i) {
+                return String(i + 1).padStart(4, '0');
+            }
+
+            // ─── Preload all frames ───
+            function preloadImages() {
+                // Load in priority batches: first frame, every 10th, then rest
+                const priorityFrames = [0]; // First frame loaded first
+                const secondaryFrames = [];
+                const remainingFrames = [];
+
+                for (let i = 1; i < TOTAL_FRAMES; i++) {
+                    if (i % 10 === 0) secondaryFrames.push(i);
+                    else remainingFrames.push(i);
+                }
+
+                const loadOrder = [...priorityFrames, ...secondaryFrames, ...remainingFrames];
+
+                loadOrder.forEach((i) => {
+                    const img = new Image();
+                    img.src = `${FRAME_PATH}${frameIndex(i)}${FRAME_EXT}`;
+                    img.onload = () => {
+                        loadedCount++;
+                        const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+                        loaderFill.style.width = pct + '%';
+                        loaderPercent.textContent = pct + '%';
+
+                        if (loadedCount === 1) {
+                            // Draw first frame immediately for fast perceived load
+                            resizeCanvas();
+                            drawFrame(0);
+                        }
+
+                        if (loadedCount === TOTAL_FRAMES) {
+                            isLoaded = true;
+                            setTimeout(() => {
+                                loader.classList.add('hidden');
+                                document.body.style.overflow = '';
+                            }, 400);
+                        }
+                    };
+                    img.onerror = () => {
+                        loadedCount++;
+                        const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+                        loaderFill.style.width = pct + '%';
+                        loaderPercent.textContent = pct + '%';
+                        if (loadedCount === TOTAL_FRAMES) {
+                            isLoaded = true;
+                            setTimeout(() => loader.classList.add('hidden'), 400);
+                        }
+                    };
+                    images[i] = img;
+                });
+            }
+
+            // ─── Canvas sizing ───
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                canvas.style.width = window.innerWidth + 'px';
+                canvas.style.height = window.innerHeight + 'px';
+                ctx.scale(dpr, dpr);
+                drawFrame(currentFrame);
+            }
+
+            // ─── Draw frame ───
+            function drawFrame(index) {
+                const img = images[index];
+                if (!img || !img.complete || !img.naturalWidth) return;
+
+                const cw = window.innerWidth;
+                const ch = window.innerHeight;
+
+                ctx.clearRect(0, 0, cw, ch);
+
+                // Fill with matched background
+                ctx.fillStyle = '#0d0d0f';
+                ctx.fillRect(0, 0, cw, ch);
+
+                // Cover-fit the image
+                const imgAspect = img.naturalWidth / img.naturalHeight;
+                const canvasAspect = cw / ch;
+
+                let drawW, drawH, drawX, drawY;
+
+                if (canvasAspect > imgAspect) {
+                    drawW = cw;
+                    drawH = cw / imgAspect;
+                    drawX = 0;
+                    drawY = (ch - drawH) / 2;
+                } else {
+                    drawH = ch;
+                    drawW = ch * imgAspect;
+                    drawX = (cw - drawW) / 2;
+                    drawY = 0;
+                }
+
+                ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            }
+
+            // ─── Scroll progress ───
+            function getScrollProgress() {
+                const rect = scrollContainer.getBoundingClientRect();
+                const scrollHeight = scrollContainer.offsetHeight - window.innerHeight;
+                const scrolled = -rect.top;
+                return Math.max(0, Math.min(1, scrolled / scrollHeight));
+            }
+
+            // ─── Smooth frame interpolation (lerp) ───
+            function lerp(a, b, t) {
+                return a + (b - a) * t;
+            }
+
+            // ─── Update sections visibility ───
+            function updateSections(progress) {
+                sections.forEach(section => {
+                    const start = parseFloat(section.dataset.start);
+                    const end = parseFloat(section.dataset.end);
+                    const fadeIn = start;
+                    const fadeOut = end;
+
+                    // Compute section-local opacity with smooth fade
+                    const fadeInDuration = 0.04;
+                    const fadeOutDuration = 0.04;
+
+                    let opacity = 0;
+                    let yOffset = 30;
+
+                    if (progress >= fadeIn && progress <= fadeOut) {
+                        // Fade in
+                        const fadeInProgress = Math.min(1, (progress - fadeIn) / fadeInDuration);
+                        // Fade out
+                        const fadeOutProgress = Math.min(1, (fadeOut - progress) / fadeOutDuration);
+
+                        opacity = Math.min(fadeInProgress, fadeOutProgress);
+                        yOffset = 30 * (1 - Math.min(fadeInProgress, 1));
+                    }
+
+                    // Apply with easing
+                    const eased = opacity < 0.01 ? 0 : opacity;
+                    section.style.opacity = eased;
+                    section.style.transform = `translateY(${yOffset}px)`;
+
+                    if (eased > 0) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+            }
+
+            // ─── Update ambient glows ───
+            function updateGlows(progress) {
+                if (progress < 0.15) {
+                    glowHero.style.opacity = 0.8;
+                    glowLeft.style.opacity = 0;
+                    glowRight.style.opacity = 0;
+                } else if (progress < 0.4) {
+                    glowHero.style.opacity = 0;
+                    glowLeft.style.opacity = 0.8;
+                    glowRight.style.opacity = 0;
+                } else if (progress < 0.65) {
+                    glowHero.style.opacity = 0;
+                    glowLeft.style.opacity = 0;
+                    glowRight.style.opacity = 0.8;
+                } else if (progress < 0.85) {
+                    glowHero.style.opacity = 0;
+                    glowLeft.style.opacity = 0.8;
+                    glowRight.style.opacity = 0;
+                } else {
+                    glowHero.style.opacity = 0.8;
+                    glowLeft.style.opacity = 0;
+                    glowRight.style.opacity = 0;
+                }
+            }
+
+            // ─── Animation loop ───
+            function tick() {
+                if (!isLoaded) {
+                    requestAnimationFrame(tick);
+                    return;
+                }
+
+                const progress = getScrollProgress();
+
+                // Map scroll progress to frame
+                targetFrame = Math.floor(progress * (TOTAL_FRAMES - 1));
+
+                // Smooth interpolation for buttery playback
+                currentFrame = Math.round(lerp(currentFrame, targetFrame, 0.15));
+
+                // Clamp
+                currentFrame = Math.max(0, Math.min(TOTAL_FRAMES - 1, currentFrame));
+
+                drawFrame(currentFrame);
+
+                // Update UI
+                updateSections(progress);
+                updateGlows(progress);
+
+                // Progress bar
+                progressBar.style.width = (progress * 100) + '%';
+
+                // Navbar
+                if (progress > 0.02) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Scroll indicator
+                if (progress > 0.05) {
+                    scrollIndicator.classList.add('hidden');
+                } else {
+                    scrollIndicator.classList.remove('hidden');
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            // ─── Mobile Nav ───
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+
+            window.closeNav = () => {
+                navLinks.classList.remove('open');
+            };
+
+            // ─── Specs section scroll animation ───
+            function animateSpecs() {
+                const specCards = document.querySelectorAll('.spec-card');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, i) => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.transition = `opacity 0.6s ${i * 0.06}s var(--ease-out-expo), transform 0.6s ${i * 0.06}s var(--ease-out-expo)`;
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                specCards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(24px)';
+                    observer.observe(card);
+                });
+            }
+
+            // ─── Init ───
+            document.body.style.overflow = 'hidden';
+            preloadImages();
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animateSpecs();
+            requestAnimationFrame(tick);
+
+        })();
+    </script>
+
+</body>
+
+</html>
